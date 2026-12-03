@@ -1,0 +1,7 @@
+@tailwind base; @tailwind components; @tailwind utilities;
+html { scroll-behavior: smooth; }
+body { @apply bg-paper text-ink font-body antialiased; }
+:focus-visible { outline: 3px solid theme("colors.amber"); outline-offset: 3px; }
+.stage-3d { perspective: 1400px; perspective-origin: 60% 40%; }
+.rack-3d, .unit-3d { transform-style: preserve-3d; will-change: transform; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
