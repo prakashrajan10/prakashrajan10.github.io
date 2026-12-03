@@ -5,3 +5,8 @@ body { @apply bg-paper text-ink font-body antialiased; }
 .stage-3d { perspective: 1400px; perspective-origin: 60% 40%; }
 .rack-3d, .unit-3d { transform-style: preserve-3d; will-change: transform; }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@keyframes marq { to { transform: translateX(-50%); } }
+.marquee { animation: marq 32s linear infinite; }
+.marquee.rev { animation-direction: reverse; animation-duration: 40s; }
+.marquee-wrap:hover .marquee { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .marquee { animation: none; } }

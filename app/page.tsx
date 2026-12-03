@@ -1,5 +1,10 @@
 import Nav from "@/components/Nav";
 import RackStage from "@/components/RackStage";
+import CursorType from "@/components/CursorType";
+import CountUp from "@/components/CountUp";
+import Marquee from "@/components/Marquee";
+import Magnetic from "@/components/Magnetic";
+import Timeline from "@/components/Timeline";
 import { stats, skills, tools, jobs, contact } from "@/lib/data";
 
 export default function Home() {
@@ -8,45 +13,40 @@ export default function Home() {
       <Nav />
       <RackStage />
 
-      <section id="about" className="mx-auto grid max-w-6xl gap-12 px-6 py-28 md:grid-cols-2 md:px-12">
-        <div>
-          <h2 className="font-display text-4xl font-bold leading-tight md:text-6xl">Engineer's eye, marketer's brief.</h2>
-          <p className="mt-6 max-w-prose text-lg">I hold a BE in Computer Science and an MBA in Marketing, so I can fix a crawl error in the morning and plan the content strategy that follows it in the afternoon. I work from Coimbatore with clients across four countries and teach SEO to the next batch of marketers.</p>
-          <dl className="mt-10 grid grid-cols-2 gap-6">
-            {stats.map(([n, l]) => (<div key={l}><dt className="font-display text-5xl font-extrabold text-signal">{n}</dt><dd>{l}</dd></div>))}
+      <section id="about" className="mx-auto max-w-6xl px-6 py-28 md:px-12">
+        <CursorType as="h2" text="Engineer's eye, marketer's brief." className="font-display text-5xl leading-[1.02] md:text-8xl" />
+        <div className="mt-14 grid gap-12 md:grid-cols-[1.2fr_1fr]">
+          <p className="max-w-prose text-lg">I hold a BE in Computer Science and an MBA in Marketing, so I can fix a crawl error in the morning and plan the content strategy that follows it in the afternoon. I work from Coimbatore with clients across four countries and teach SEO to the next batch of marketers.</p>
+          <dl className="grid grid-cols-2 gap-8">
+            {stats.map(([n, l]) => (<div key={l}><dt className="font-display text-6xl font-extrabold text-signal"><CountUp value={n} /></dt><dd>{l}</dd></div>))}
           </dl>
         </div>
-        <div>
-          <h3 className="font-display text-2xl font-semibold">What I do</h3>
-          <ul className="mt-4 flex flex-wrap gap-2">{skills.map((s) => <li key={s} className="rounded-full border-2 border-ink px-4 py-1.5">{s}</li>)}</ul>
-          <h3 className="mt-10 font-display text-2xl font-semibold">Tools I use daily</h3>
-          <ul className="mt-4 flex flex-wrap gap-2">{tools.map((s) => <li key={s} className="rounded-full bg-ink px-4 py-1.5 text-paper">{s}</li>)}</ul>
-        </div>
+      </section>
+
+      <section className="border-y-2 border-ink bg-mint py-6 font-display text-3xl font-semibold md:text-5xl" aria-label="Skills and tools">
+        <Marquee items={skills} />
+        <Marquee items={tools} reverse className="mt-4 text-signal" />
       </section>
 
       <section id="experience" className="bg-ink px-6 py-28 text-paper md:px-12">
         <div className="mx-auto max-w-6xl">
-          <h2 className="font-display text-4xl font-bold md:text-6xl">Where I've worked</h2>
-          <ol className="mt-12 divide-y divide-paper/20">
-            {jobs.map(([when, role, org, text]) => (
-              <li key={when} className="grid gap-2 py-8 md:grid-cols-[180px_1fr_1.4fr] md:gap-8">
-                <span className="text-amber">{when}</span>
-                <div><h3 className="font-display text-2xl font-semibold">{role}</h3><p className="text-paper/70">{org}</p></div>
-                <p>{text}</p>
-              </li>))}
-          </ol>
+          <CursorType as="h2" text="Where I've worked" className="font-display text-5xl md:text-8xl" />
+          <Timeline jobs={jobs} />
         </div>
       </section>
 
-      <section id="contact" className="mx-auto max-w-6xl px-6 py-28 md:px-12">
-        <h2 className="font-display text-5xl font-extrabold leading-none md:text-8xl">Want to rank higher?</h2>
-        <p className="mt-6 max-w-prose text-lg">Open to freelance projects and full-time roles. Send your site and what you want it to do.</p>
-        <div className="mt-10 flex flex-wrap gap-4">
-          <a href={`mailto:${contact.email}`} className="rounded-full bg-signal px-8 py-4 font-semibold text-paper">Email {contact.email}</a>
-          <a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="rounded-full border-2 border-ink px-8 py-4 font-semibold">Call {contact.phone}</a>
-          <a href={contact.site} className="rounded-full border-2 border-ink px-8 py-4 font-semibold">courseandcontent.com</a>
+      <section id="contact" className="overflow-hidden pt-28">
+        <div className="mx-auto max-w-6xl px-6 md:px-12">
+          <CursorType as="h2" text="Want to rank higher?" className="font-display text-6xl leading-[0.95] md:text-9xl" />
+          <p className="mt-8 max-w-prose text-lg">Open to freelance projects and full-time roles. Send your site and what you want it to do.</p>
+          <div className="mt-10 flex flex-wrap gap-5">
+            <Magnetic><a href={`mailto:${contact.email}`} className="block rounded-full bg-signal px-8 py-4 font-semibold text-paper">Email {contact.email}</a></Magnetic>
+            <Magnetic><a href={`tel:${contact.phone.replace(/\s/g, "")}`} className="block rounded-full border-2 border-ink px-8 py-4 font-semibold">Call {contact.phone}</a></Magnetic>
+            <Magnetic><a href={contact.site} className="block rounded-full border-2 border-ink px-8 py-4 font-semibold">courseandcontent.com</a></Magnetic>
+          </div>
         </div>
-        <p className="mt-20 text-sm text-ink/60">© 2026 Prakash Rajan · Coimbatore, India</p>
+        <Marquee items={["Start a project", "Open to freelance", "Open to full-time", "Say hello"]} className="mt-24 bg-ink py-5 font-display text-3xl font-semibold text-paper md:text-5xl" />
+        <p className="px-6 py-6 text-sm text-ink/60 md:px-12">© 2026 Prakash Rajan · Coimbatore, India</p>
       </section>
     </main>
   );
