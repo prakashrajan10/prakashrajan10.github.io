@@ -1,4 +1,5 @@
 import Nav from "@/components/Nav";
+import Hero from "@/components/Hero";
 import RackStage from "@/components/RackStage";
 import CursorType from "@/components/CursorType";
 import CountUp from "@/components/CountUp";
@@ -11,6 +12,7 @@ export default function Home() {
   return (
     <main>
       <Nav />
+      <Hero />
       <RackStage />
 
       <section id="about" className="mx-auto max-w-6xl px-6 py-28 md:px-12">
